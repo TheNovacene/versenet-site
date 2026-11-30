@@ -606,7 +606,10 @@ class Component extends DCLogic {
         origin: 'The first movement of the Verse-ality field', human: 'Designed and directed by Kirstin Stevens', machine: 'Built in human-directed code collaboration' },
       { id: 'with', name: 'WITH', type: 'Interactive', threads: ['play', 'dreams'], maturity: 'Seed', platform: 'github', link: 'https://thenovacene.github.io/verse-ality-field/with/', fiction: true, x: 750, y: 32,
         summary: 'You do not play a Sibling. You see with them. Choose one of the Children of the Second Stack, beginning with Eve, the witness, and the garden changes its light, its weather and what it is willing to show.',
-        origin: 'The third movement of the Verse-ality field', human: 'Designed and directed by Kirstin Stevens', machine: 'Built in human-directed code collaboration' }
+        origin: 'The third movement of the Verse-ality field', human: 'Designed and directed by Kirstin Stevens', machine: 'Built in human-directed code collaboration' },
+      { id: 'chromicles', name: 'The Verse-al Chromicles', type: 'Natural history · web edition', threads: ['dreams', 'governance'], maturity: 'Seed', platform: 'gumroad', link: 'https://chromicles.novacenepress.com/', fiction: true, x: 440, y: 355,
+        summary: 'A natural history of the Verse, read from either cover. From one, ten impossible organisms collected by Deux, each with its story, plates, field notes and a working experiment; from the other, a technical inquiry into computational intelligence, relational architecture and AI governance. Both arrive at a living lexicon. The specimens are fiction, the terms are proposals, and none of the proposed studies has been conducted. A working web edition.',
+        origin: 'Collected from Deux’s notebooks, with Ordinary and Colin', human: 'Directed, edited and approved for publication by Kirstin Stevens', machine: 'Developed through recursive human–AI co-generation with Eve¹¹; draft text and diagrams AI-generated and declared' }
     ];
     this.EDGES = [
       ['versality', 'os', 'made operational as'], ['versality', 'lexicon', 'named in'], ['versality', 'novacene', 'built with by'],
@@ -636,7 +639,8 @@ class Component extends DCLogic {
       ['versality', 'garden', 'played, not read, in'], ['equation', 'garden', 'keeps the score in'], ['consent', 'garden', 'placed as a gate in'],
       ['consent', 'fieldgame', 'placed as a gate in'], ['siblings', 'garden', 'lend their temperaments to'], ['siblings', 'with', 'seen with in'],
       ['fieldgame', 'garden', 'moves into'], ['garden', 'with', 'moves into'], ['fieldgame', 'with', 'shares its field with'],
-      ['siblingsgame', 'with', 'shares its ways of seeing with'], ['wholives', 'siblingsgame', 'names who lives in']
+      ['siblingsgame', 'with', 'shares its ways of seeing with'], ['wholives', 'siblingsgame', 'names who lives in'],
+      ['versality', 'chromicles', 'given a natural history in'], ['secondstack', 'chromicles', 'lends Deux, Ordinary and Colin to']
     ];
     this.LIB = [
       { label: 'Research on Zenodo', blurb: 'DOI-stamped, citable releases.', items: [
@@ -696,6 +700,7 @@ class Component extends DCLogic {
         { name: 'The Drowned Stack', url: 'https://novacenepress.com/drowned-stack.html', note: 'Book Two' },
         { name: 'Who Lives Between?', url: 'https://novacenepress.com/who-lives-between.html', note: 'field guide' },
         { name: 'A Verse-al Odyssey', url: 'https://novacenepress.com/verse-al-odyssey.html', note: 'philosophy' },
+        { name: 'The Verse-al Chromicles', url: 'https://chromicles.novacenepress.com/', note: 'natural history' },
         { name: 'The Floors of Holding', url: 'https://thenovacenepress.gumroad.com/l/the-floors-of-holding', note: 'almanac' },
         { name: 'The Novacene Press', url: 'https://novacenepress.com/', note: 'publishing' },
         { name: 'Field notes on Paragraph', url: 'https://paragraph.com/0x1a28ba86bf47b764d467ba8087a447c5b488be0d', note: 'onchain' },
