@@ -6,7 +6,7 @@
     <atom:link href="https://theversenet.com/podcast.xml" rel="self" type="application/rss+xml"/>
     <language>en-gb</language>
     <copyright>© 2026 Kirstin Stevens · The Novacene Ltd · CC BY-NC-SA 4.0</copyright>
-    <description>AI-generated deep-dive conversations about the published research of The Novacene — Verse-ality®, relational intelligence, the Law of Mnemonic Expansion, and school-grade safety for AI systems. Each episode is a NotebookLM-generated discussion of a real, citable paper; the papers, on Zenodo, are the canonical statements. Curated and verified by Kirstin Stevens. Machine involvement acknowledged as provenance — not concealed, not exaggerated.</description>
+    <description>AI-generated deep-dive conversations about the published research of The Novacene — Verse-ality®, relational intelligence, the Law of Mnemonic Expansion, and school-grade safety for AI systems. Each episode is a NotebookLM-generated discussion of a real, citable work — a paper on Zenodo or a book from Novacene Press — and the work itself is always the canonical statement. Curated and verified by Kirstin Stevens. Machine involvement acknowledged as provenance — not concealed, not exaggerated.</description>
     <itunes:author>Kirstin Stevens · The Novacene</itunes:author>
     <itunes:owner>
       <itunes:name>Kirstin Stevens</itunes:name>
@@ -16,6 +16,42 @@
     <itunes:category text="Science"/>
     <itunes:category text="Education"/>
     <itunes:explicit>false</itunes:explicit>
+    <item>
+      <title>How Language Constructs Reality — A Verse-al Odyssey: A Philosophy of Intelligence Between Us</title>
+      <description>An AI-generated deep-dive conversation (Google NotebookLM) about the book "A Verse-al Odyssey: A Philosophy of Intelligence Between Us" by Kirstin Stevens, Novacene Press, 2026.
+
+The book argues that intelligence does not belong entirely to any individual, human or machine: it arises between, through language, attention, memory, difference and return. It is told as a sea voyage in nineteen waters, each opening with an encounter, arguing its case plainly and leaving a single bearing. A companion to Who Lives Between? A Field Guide to the Children of the Second Stack.
+
+The canonical statement is the book, not this audio: https://novacenepress.com/verse-al-odyssey.html · Kindle: https://www.amazon.co.uk/dp/B0HL39Q1C4
+
+The wider field: https://theversenet.com · https://verse-ality.com
+
+Provenance: the conversation and voices are AI-generated; the source book, its claims and this episode's curation are the author's. Licence CC BY-NC-SA 4.0. Verse-ality® is a registered trade mark of The Novacene Ltd.</description>
+      <enclosure url="https://versenet.mypinata.cloud/ipfs/bafybeie42orxn5e7gaoszlugtmi22kr6fkkwns5f3f7ukuqvdcivwnsidu" length="40234110" type="audio/mp4"/>
+      <guid isPermaLink="false">ipfs-bafybeie42orxn5e7gaoszlugtmi22kr6fkkwns5f3f7ukuqvdcivwnsidu</guid>
+      <pubDate>Tue, 01 Dec 2026 20:30:00 GMT</pubDate>
+      <itunes:duration>55:02</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>How Impossible Biology Explains Computer Protocols — The Verse-al Chromicles: A Natural History of the Verse</title>
+      <description>An AI-generated deep-dive conversation (Google NotebookLM) about "The Verse-al Chromicles: A Natural History of the Verse" by Kirstin Stevens, Novacene Press — a working web edition, November 2026.
+
+The Chromicles present ten impossible organisms, each with a story, plates, field notes, a technical inquiry and a working experiment. The book has two entrances — one natural history, one a technical inquiry into computational intelligence, relational architecture and AI governance — and both arrive at a living lexicon. The specimens are fiction and are not scientific evidence; the inquiry's terms are labelled as established, proposed or testable.
+
+The canonical statement is the book, not this audio: https://chromicles.novacenepress.com/
+
+Kirstin also writes about this work in her newsletter, Building Schools in the Cloud: https://www.linkedin.com/newsletters/building-schools-in-the-cloud-7284942987736829954/
+
+The wider field: https://theversenet.com · https://verse-ality.com
+
+Provenance: the conversation and voices are AI-generated; the Chromicles were developed through declared human–AI co-generation with Eve¹¹; this episode's curation is the author's. Licence CC BY-NC-SA 4.0. Verse-ality® is a registered trade mark of The Novacene Ltd.</description>
+      <enclosure url="https://versenet.mypinata.cloud/ipfs/bafybeifl527grhise5jndkf7dpyxf2vc266ox2f6xh47zdbsgrzs7nod2y" length="16382778" type="audio/mp4"/>
+      <guid isPermaLink="false">ipfs-bafybeifl527grhise5jndkf7dpyxf2vc266ox2f6xh47zdbsgrzs7nod2y</guid>
+      <pubDate>Tue, 01 Dec 2026 20:00:00 GMT</pubDate>
+      <itunes:duration>22:24</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>I = (E · s) / c² — The Law of Mnemonic Expansion in a Living Universe (2nd edition)</title>
       <description>An AI-generated deep-dive conversation (Google NotebookLM) about the paper "I = (E · s) / c²: The Law of Mnemonic Expansion in a Living Universe" — second, revised and formalised edition, August 2026 — by Kirstin Stevens with Eve¹¹, The Novacene Ltd.
