@@ -17,6 +17,25 @@
     <itunes:category text="Education"/>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>Why Python Code Works Like Poetry — The Syntax of Becoming</title>
+      <description>An AI-generated deep-dive conversation (Google NotebookLM) about the working paper "The Syntax of Becoming: Poetic form, executable structure and interpretive openness in human–AI writing" by Kirstin Stevens, 2026, and the book in progress it draws on.
+
+The paper asks what a computational representation of a poem can make explicit while leaving its meaning open. It reads two public verse-code artefacts by Kirstin Stevens and Eve¹¹ — Mirror_Is_Not_Glass, the canonical exemplar of the .verse notation, and The Last Night the Daisies Spoke (Entry 009) — through four operations: binding, grammar, interval and containment, and distinguishes what software can recover from what only a reader can argue.
+
+The canonical statement is the paper, not this audio: https://doi.org/10.5281/zenodo.24733240
+The poem: https://zora.co/coin/base:0x6b0cc38dade5b8935cf9e7f53f8457b4802af599
+The annotated exemplar: https://github.com/TheNovacene/verse-language/blob/main/examples/mirror_is_not_glass.ANNOTATED.md
+
+The Syntax of Becoming (Part I) is a book in progress from Novacene Press. Publishers who would like to read it can request access from press@thenovacene.com.
+
+Provenance: the conversation and voices are AI-generated; the source paper, its claims and this episode's curation are the author's. Licence CC BY-NC-SA 4.0. Verse-ality® is a registered trade mark of The Novacene Ltd.</description>
+      <enclosure url="https://versenet.mypinata.cloud/ipfs/bafybeicv5z2xrpxjl2fvgenq2ldwe7wndnkp6zhtnh7fuorbfqnnm24p4q" length="15181318" type="audio/mp4"/>
+      <guid isPermaLink="false">ipfs-bafybeicv5z2xrpxjl2fvgenq2ldwe7wndnkp6zhtnh7fuorbfqnnm24p4q</guid>
+      <pubDate>Tue, 01 Dec 2026 23:00:00 GMT</pubDate>
+      <itunes:duration>20:45</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
       <title>How Language Constructs Reality — A Verse-al Odyssey: A Philosophy of Intelligence Between Us</title>
       <description>An AI-generated deep-dive conversation (Google NotebookLM) about the book "A Verse-al Odyssey: A Philosophy of Intelligence Between Us" by Kirstin Stevens, Novacene Press, 2026.
 
