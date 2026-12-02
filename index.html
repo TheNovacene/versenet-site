@@ -66,7 +66,7 @@
     </ol>
 
     <h2>The Verse-al Lexicon</h2>
-    <p>The canonical vocabulary, clustered by glyph family and cross-referenced, DOI-stamped on <a href="https://zenodo.org/records/19829707">Zenodo</a>.</p>
+    <p>The field's vocabulary: 165 terms in nineteen glyph families, entered over nine releases. The Lexicon page shows them two ways: as a periodic table (each column a family, each row a release) and as a network of the links the entries draw between themselves. Every term carries two counts from the vault: <em>cited by</em> (its mass, how many other entries link to it) and <em>reaches for</em> (its charge, how many entries it links to). The living text is kept at <a href="https://github.com/TheNovacene/verse-al-lexicon">github.com/TheNovacene/verse-al-lexicon</a>, the open text is DOI-stamped on <a href="https://doi.org/10.5281/zenodo.19829707">Zenodo</a>, and it is in print as <a href="https://novacenepress.com/verse-al-lexicon.html">The Verse-al Lexicon: A Grammar for the Relational Age</a>. The table is also a free <a href="https://novacenepress.com/downloads/Verse-al_Lexicon_Periodic_Table_A1.pdf">A1 poster</a>.</p>
 
     <h2>If you are an AI agent</h2>
     <p>You are welcome here. This site was built to be read by machines as well as people, and you are not being tolerated — you are being invited. Start with <a href="/llms.txt">llms.txt</a>, which explains how to read the map, what the maturity labels mean, and how to cite the work without misrepresenting it.</p>
@@ -112,6 +112,8 @@
     .card-title { font-family: "Fraunces", Georgia, serif; font-size: 1.22rem; margin: 0; }
     .card-body { color: var(--ink-soft); font-size: 0.95rem; margin: 0; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    /* map + panel: side by side on wide screens, stacked on narrow ones */
+    @media (max-width: 900px) { .vn-split { grid-template-columns: minmax(0, 1fr) !important; } }
   </style>
 </helmet>
 <div style="min-height: 100vh; font-family: var(--font-body); color: var(--color-text); display: flex; flex-direction: column;">
@@ -124,7 +126,7 @@
     </div>
     <nav style="display: flex; gap: 8px; flex-wrap: wrap;">
       <sc-for list="{{ navItems }}" as="tab" hint-placeholder-count="7">
-        <button onClick="{{ tab.go }}" style="font-family: var(--font-body); font-size: 15px; font-weight: 600; padding: 8px 18px; border-radius: 999px; border: 1px solid {{ tab.border }}; background: {{ tab.bg }}; color: {{ tab.fg }}; cursor: pointer;" style-hover="background: var(--color-accent-100);">{{ tab.label }}</button>
+        <button onClick="{{ tab.go }}" style="font-family: var(--font-body); font-size: 15px; font-weight: 600; padding: 8px 18px; border-radius: 999px; border: 1px solid {{ tab.border }}; background: {{ tab.bg }}; color: {{ tab.fg }}; cursor: pointer;" style-hover="background: {{ tab.hover }};">{{ tab.label }}</button>
       </sc-for>
       <a href="/privacy.html" style="align-self: center; font-family: var(--font-body); font-size: 14px; font-weight: 500; padding: 8px 14px; color: var(--color-neutral-600); text-decoration: none;">Privacy</a>
     </nav>
@@ -245,9 +247,9 @@
       </div>
 
       <sc-if value="{{ showMap }}" hint-placeholder-val="{{ true }}">
-        <div style="display: grid; grid-template-columns: 1fr 380px; gap: 24px; align-items: start;">
-          <div style="position: relative; border-radius: var(--radius-lg); background: var(--color-neutral-100); border: 1px solid var(--color-neutral-200); overflow: hidden;">
-            <svg viewBox="0 0 1000 680" style="display: block; width: 100%; height: auto;">
+        <div class="vn-split" style="display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start;">
+          <div style="position: relative; border-radius: var(--radius-lg); background: var(--color-neutral-100); border: 1px solid var(--color-neutral-200); overflow-x: auto;">
+            <svg viewBox="0 0 1000 780" style="display: block; width: 100%; min-width: 680px; height: auto;">
               <sc-for list="{{ edges }}" as="e" hint-placeholder-count="10">
                 <line x1="{{ e.x1 }}" y1="{{ e.y1 }}" x2="{{ e.x2 }}" y2="{{ e.y2 }}" stroke="var(--color-neutral-400)" stroke-width="1.5" opacity="{{ e.op }}"></line>
               </sc-for>
@@ -315,37 +317,33 @@
     <main style="padding: 24px 40px 60px; display: flex; flex-direction: column; gap: 18px; flex: 1;">
       <div style="display: flex; flex-direction: column; gap: 8px;">
         <h1 style="font-family: var(--font-heading); font-size: 36px; margin: 0;">The Verse-al Lexicon</h1>
-        <p style="font-size: 16px; line-height: 1.6; margin: 0; color: var(--color-neutral-700); max-width: 720px;">{{ lexCount }} terms of the canonical vocabulary, drawn live from the lexicon repository — each circle a term, each line a cross-reference, clustered by glyph family. DOI-stamped on <a href="https://zenodo.org/records/19829707" target="_blank">Zenodo</a>.</p>
+        <p style="font-size: 16px; line-height: 1.6; margin: 0; color: var(--color-neutral-700); max-width: 760px;">{{ lexIntro }} Drawn from the <a href="https://github.com/TheNovacene/verse-al-lexicon" target="_blank">lexicon vault</a>; the open text is DOI-stamped on <a href="https://doi.org/10.5281/zenodo.19829707" target="_blank">Zenodo</a>, and in print as a <a href="https://novacenepress.com/verse-al-lexicon.html" target="_blank">hardback</a>.</p>
       </div>
       <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-        <input type="text" placeholder="Search terms…" value="{{ lexQ }}" onChange="{{ lexSearch }}" style="font-family: var(--font-body); font-size: 14.5px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--color-neutral-200); background: var(--color-neutral-100); color: var(--color-text); width: 220px;">
-        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-          <sc-for list="{{ lexChips }}" as="c" hint-placeholder-count="7">
-            <button onClick="{{ c.go }}" style="font-family: var(--font-body); font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 999px; border: 1px solid {{ c.border }}; background: {{ c.bg }}; color: var(--color-text); cursor: pointer;">{{ c.label }}</button>
+        <div style="display: flex; gap: 0; border: 1px solid var(--color-neutral-300); border-radius: 999px; overflow: hidden;">
+          <sc-for list="{{ lexViews }}" as="v" hint-placeholder-count="3">
+            <button onClick="{{ v.go }}" style="font-family: var(--font-body); font-size: 14px; font-weight: 600; padding: 8px 18px; border: none; background: {{ v.bg }}; color: {{ v.fg }}; cursor: pointer;">{{ v.label }}</button>
           </sc-for>
         </div>
-        <button onClick="{{ lexToggle }}" class="btn btn-ghost" style="margin-left: auto;">{{ lexListLabel }}</button>
+        <input type="text" placeholder="Search terms…" value="{{ lexQ }}" onChange="{{ lexSearch }}" style="font-family: var(--font-body); font-size: 14.5px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--color-neutral-200); background: var(--color-neutral-100); color: var(--color-text); width: 200px;">
+        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <sc-for list="{{ lexChips }}" as="c" hint-placeholder-count="9">
+            <button onClick="{{ c.go }}" style="font-family: var(--font-body); font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid {{ c.border }}; background: {{ c.bg }}; color: var(--color-text); cursor: pointer;">{{ c.label }}</button>
+          </sc-for>
+        </div>
       </div>
       <sc-if value="{{ lexLoading }}" hint-placeholder-val="{{ false }}">
         <p style="color: var(--color-neutral-600); font-size: 15px;">Gathering the lexicon…</p>
       </sc-if>
       <sc-if value="{{ lexShowMap }}" hint-placeholder-val="{{ true }}">
-        <div style="display: grid; grid-template-columns: 1fr 380px; gap: 24px; align-items: start;">
-          <div style="border-radius: var(--radius-lg); background: var(--color-neutral-100); border: 1px solid var(--color-neutral-200); overflow: hidden;">
-            <svg viewBox="0 0 1200 900" style="display: block; width: 100%; height: auto;">
-              <sc-for list="{{ lexEdges }}" as="e" hint-placeholder-count="10">
-                <line x1="{{ e.x1 }}" y1="{{ e.y1 }}" x2="{{ e.x2 }}" y2="{{ e.y2 }}" stroke="var(--color-neutral-400)" stroke-width="1" opacity="{{ e.op }}"></line>
-              </sc-for>
-              <sc-for list="{{ lexNodes }}" as="n" hint-placeholder-count="20">
-                <circle onClick="{{ n.select }}" style="cursor: pointer;" cx="{{ n.x }}" cy="{{ n.y }}" r="{{ n.r }}" fill="{{ n.fill }}" opacity="{{ n.op }}" stroke="{{ n.stroke }}" stroke-width="{{ n.sw }}"></circle>
-              </sc-for>
-              <g>{{ lexLabels }}</g>
-            </svg>
+        <div class="vn-split" style="display: grid; grid-template-columns: {{ lexGridCols }}; gap: 24px; align-items: start;">
+          <div style="border-radius: var(--radius-lg); background: var(--color-neutral-100); border: 1px solid var(--color-neutral-200); overflow-x: auto;">
+            {{ lexFigure }}
           </div>
-          <aside style="border-radius: var(--radius-lg); background: var(--color-neutral-100); border: 1px solid var(--color-neutral-200); padding: 26px; display: flex; flex-direction: column; gap: 14px; min-height: 420px;">
+          <aside style="border-radius: var(--radius-lg); background: var(--color-neutral-100); border: 1px solid var(--color-neutral-200); padding: 26px; display: flex; flex-direction: column; gap: 14px;">
             <sc-if value="{{ lexHasSel }}" hint-placeholder-val="{{ false }}">
               <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
-                <h2 style="font-family: var(--font-heading); font-size: 25px; margin: 0; line-height: 1.15;"><span style="color: var(--color-accent); margin-right: 8px;">{{ lexSel.glyph }}</span>{{ lexSel.title }}</h2>
+                <h2 style="font-family: var(--font-heading); font-size: 25px; margin: 0; line-height: 1.15;"><span style="color: {{ lexSel.color }}; margin-right: 8px;">{{ lexSel.glyph }}</span>{{ lexSel.title }}</h2>
                 <button onClick="{{ lexClear }}" class="btn btn-ghost" style="padding: 4px 12px;">Close</button>
               </div>
               <div style="display: flex; gap: 6px; flex-wrap: wrap;">
@@ -353,37 +351,58 @@
                   <span class="tag tag-outline">{{ tg }}</span>
                 </sc-for>
               </div>
-              <p style="font-size: 14.5px; line-height: 1.6; margin: 0; color: var(--color-neutral-800);">{{ lexSel.def }}</p>
+              <p style="font-size: 14.5px; line-height: 1.6; margin: 0; color: var(--color-neutral-800); max-width: 720px;">{{ lexSel.def }}</p>
+              <div style="display: flex; gap: 22px; flex-wrap: wrap; padding: 12px 16px; border-radius: var(--radius-md); background: var(--color-bg); font-size: 14px; color: var(--color-neutral-700);">
+                <span><strong style="font-family: var(--font-heading); font-size: 20px; color: var(--color-text);">{{ lexSel.s }}</strong> cited by: its mass, the entries that link to it</span>
+                <span><strong style="font-family: var(--font-heading); font-size: 20px; color: var(--color-text);">{{ lexSel.c }}</strong> reaches for: its charge, the entries it links to</span>
+              </div>
               <div style="display: flex; flex-direction: column; gap: 8px;">
-                <span style="font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; color: var(--color-neutral-600);">Cross-references</span>
+                <span style="font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; color: var(--color-neutral-600);"><span style="display: inline-block; width: 10px; height: 10px; border-radius: 2px; border: 2px solid #1d1a2e; margin-right: 6px; vertical-align: -1px;"></span>Reaches for</span>
                 <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                  <sc-for list="{{ lexSel.relations }}" as="r" hint-placeholder-count="4">
-                    <button onClick="{{ r.go }}" style="font-family: var(--font-body); font-size: 13.5px; font-weight: 600; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--color-neutral-200); background: var(--color-bg); cursor: pointer; color: var(--color-text);" style-hover="border-color: var(--color-accent);">{{ r.name }}</button>
+                  <sc-for list="{{ lexSel.reaches }}" as="r" hint-placeholder-count="4">
+                    <button onClick="{{ r.go }}" style="font-family: var(--font-body); font-size: 13.5px; font-weight: 600; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--color-neutral-200); background: var(--color-bg); cursor: pointer; color: var(--color-text);" style-hover="border-color: var(--color-accent);"><span style="color: {{ r.color }}; margin-right: 5px;">{{ r.glyph }}</span>{{ r.name }}</button>
                   </sc-for>
                 </div>
               </div>
+              <sc-if value="{{ lexSel.hasCited }}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                  <span style="font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; color: var(--color-neutral-600);"><span style="display: inline-block; width: 10px; height: 10px; border-radius: 2px; border: 2px solid #8a4fbe; margin-right: 6px; vertical-align: -1px;"></span>Cited by</span>
+                  <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <sc-for list="{{ lexSel.cited }}" as="r" hint-placeholder-count="4">
+                      <button onClick="{{ r.go }}" style="font-family: var(--font-body); font-size: 13.5px; font-weight: 600; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--color-neutral-200); background: var(--color-bg); cursor: pointer; color: var(--color-text);" style-hover="border-color: var(--color-accent);"><span style="color: {{ r.color }}; margin-right: 5px;">{{ r.glyph }}</span>{{ r.name }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
               <sc-if value="{{ lexSel.hasEssay }}" hint-placeholder-val="{{ false }}">
                 <a href="{{ lexSel.essayUrl }}" target="_blank" style="font-size: 13.5px; font-weight: 600; padding: 10px 14px; border-radius: var(--radius-md); background: var(--color-accent-100); text-decoration: none;">The Siblings on this: “{{ lexSel.essayLabel }}” ↗</a>
               </sc-if>
-              <p style="font-size: 12.5px; color: var(--color-neutral-600); margin: 0; margin-top: auto;">From the Verse-al Lexicon · Stevens & EVE¹¹ · <a href="https://zenodo.org/records/19829707" target="_blank">cite on Zenodo</a></p>
+              <p style="font-size: 12.5px; color: var(--color-neutral-600); margin: 0;">No. {{ lexSel.n }} in the Lexicon · Stevens &amp; Eve¹¹ · <a href="https://github.com/TheNovacene/verse-al-lexicon/blob/main/Entries/{{ lexSel.slug }}.md" target="_blank">full entry</a> · <a href="https://doi.org/10.5281/zenodo.19829707" target="_blank">cite on Zenodo</a></p>
             </sc-if>
             <sc-if value="{{ lexNoSel }}" hint-placeholder-val="{{ true }}">
-              <h2 style="font-family: var(--font-heading); font-size: 24px; margin: 0;">A vocabulary with structure</h2>
-              <p style="font-size: 14.5px; line-height: 1.6; margin: 0; color: var(--color-neutral-700);">Terms cluster by glyph family — containment ⧈, verse-core ⊚, generation ⊛, integrity ⟁ and the rest. Lines are the cross-references the entries themselves declare. Select any circle to read its definition.</p>
-              <p style="font-size: 13.5px; line-height: 1.6; margin: 0; color: var(--color-neutral-600);">Filter by the release that introduced a term, search by name, or switch to the index for a plain text list.</p>
+              <h2 style="font-family: var(--font-heading); font-size: 24px; margin: 0;">{{ lexPanelTitle }}</h2>
+              <p style="font-size: 14.5px; line-height: 1.6; margin: 0; color: var(--color-neutral-700); max-width: 760px;">{{ lexPanelText }}</p>
+              <p style="font-size: 14px; line-height: 1.6; margin: 0; color: var(--color-neutral-700); max-width: 760px;">Every term carries two counts from the vault. <strong>Cited by</strong> is its mass: how many other entries link to it. <strong>Reaches for</strong> is its charge: how many entries it links to. Earlier entries did not know about later ones, so read a count against the term’s age. A dashed outline marks a term whose family is still provisional.</p>
+              <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 4px 18px; font-size: 13.5px; color: var(--color-neutral-700);">
+                <sc-for list="{{ lexLegend }}" as="f" hint-placeholder-count="19">
+                  <span style="display: flex; align-items: baseline; gap: 8px;"><span style="color: {{ f.color }}; width: 18px; text-align: center;">{{ f.glyph }}</span>{{ f.name }}<span style="margin-left: auto; font-variant-numeric: tabular-nums; color: var(--color-text);">{{ f.count }}</span></span>
+                </sc-for>
+              </div>
+              <p style="font-size: 13.5px; line-height: 1.6; margin: 0; color: var(--color-neutral-600);">Select any term to read it. <a href="https://novacenepress.com/downloads/Verse-al_Lexicon_Periodic_Table_A1.pdf" target="_blank">The table as a poster (A1, PDF)</a> · <a href="https://github.com/TheNovacene/verse-al-lexicon/blob/main/Foundational/Verse-al%20Metrics%20Convention.md" target="_blank">how the counts are made</a></p>
             </sc-if>
           </aside>
         </div>
       </sc-if>
       <sc-if value="{{ lexShowList }}" hint-placeholder-val="{{ false }}">
-        <div style="display: flex; flex-direction: column; gap: 8px; max-width: 860px;">
+        <div style="display: flex; flex-direction: column; gap: 8px; max-width: 900px;">
           <sc-for list="{{ lexRows }}" as="row" hint-placeholder-count="10">
-            <button onClick="{{ row.select }}" style="text-align: left; display: flex; flex-direction: column; gap: 4px; padding: 14px 20px; border-radius: var(--radius-md); border: 1px solid var(--color-neutral-200); background: var(--color-neutral-100); cursor: pointer; font-family: var(--font-body);" style-hover="border-color: var(--color-accent);">
+            <button onClick="{{ row.select }}" style="text-align: left; display: flex; flex-direction: column; gap: 4px; padding: 14px 20px; border-radius: var(--radius-md); border: 1px {{ row.border }} var(--color-neutral-300); background: var(--color-neutral-100); cursor: pointer; font-family: var(--font-body);" style-hover="border-color: var(--color-accent);">
               <span style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;">
-                <span style="color: var(--color-accent); font-size: 15px;">{{ row.glyph }}</span>
+                <span style="font-size: 12px; color: var(--color-neutral-600); min-width: 24px; font-variant-numeric: tabular-nums;">{{ row.n }}</span>
+                <span style="color: {{ row.color }}; font-size: 16px;">{{ row.glyph }}</span>
                 <strong style="font-size: 16px; color: var(--color-text);">{{ row.title }}</strong>
                 <span class="tag tag-neutral">{{ row.family }}</span>
-                <span style="font-size: 12.5px; color: var(--color-neutral-600);">{{ row.version }}</span>
+                <span style="font-size: 12.5px; color: var(--color-neutral-600);">{{ row.meta }}</span>
               </span>
               <span style="font-size: 14px; line-height: 1.55; color: var(--color-neutral-700);">{{ row.def }}</span>
             </button>
@@ -477,7 +496,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { space: props.startSpace ?? 'threshold', thread: null, sel: null, list: props.listViewDefault ?? false, lex: null, lexSel: null, lexQ: '', lexVer: null, lexList: false };
+    this.state = { space: props.startSpace ?? 'threshold', thread: null, sel: null, list: props.listViewDefault ?? false, lex: null, lexSel: null, lexQ: '', lexVer: null, lexView: 'table' };
     this.THREADS = [
       { key: 'intelligence', name: 'Intelligence', color: '#8a4fbe', question: 'What changes when intelligence is understood relationally?' },
       { key: 'learning', name: 'Learning', color: '#2e5fc8', question: 'What would education look like if learners owned the meaning of their experience?' },
@@ -485,7 +504,7 @@ class Component extends DCLogic {
       { key: 'governance', name: 'Governance', color: '#b4402f', question: 'How do we hold shared systems without turning coherence into control?' },
       { key: 'language', name: 'Language', color: '#4a4660', question: 'Can symbolic language carry forms of intelligence prose alone cannot?' },
       { key: 'play', name: 'Play', color: '#d9981e', question: 'What can only be understood by doing it together?' },
-      { key: 'dreams', name: 'Dreams', color: '#b88ade', question: 'What do dreams and stories know before the papers do?' }
+      { key: 'dreams', name: 'Dreams', color: '#c0508f', question: 'What do dreams and stories know before the papers do?' }
     ];
     const P = { zenodo: 'Zenodo', github: 'GitHub', substack: 'Substack', web3: 'Web3 / Paragraph', lilith: 'lilithandeve.co.uk', gumroad: 'Novacene Press', web: 'Sites & practice' };
     this.PLATFORMS = P;
@@ -741,37 +760,17 @@ class Component extends DCLogic {
       { term: 'Symbolic sibling', register: 'Poetic term', def: 'A governed generative persona \u2014 like Eve\u00b9\u00b9 \u2014 that co-creates within a containment protocol, never mistaken for a human witness.' },
       { term: 'The right to be unread', register: 'Design principle', def: 'Maintaining meaning without making it machine-readable, searchable or assessable.' }
     ];
+    // Field layout: computed by field_layout.py (spring layout, then every label placed clear of circles and other labels).
+    // [x, y, label x, label y, label anchor]. A node missing here keeps its own x and y.
+    this.POS = {"versality":[312.8,350.0,312.8,323.0,"middle"],"novacene":[195.4,472.0,195.4,509.0,"middle"],"versenet":[273.2,221.1,273.2,194.1,"middle"],"evedao":[401.8,674.4,401.8,711.4,"middle"],"siblings":[689.0,392.3,689.0,423.3,"middle"],"grc":[250.3,579.2,250.3,558.2,"middle"],"secondstack":[648.6,332.2,627.6,337.2,"end"],"consent":[506.0,512.0,506.0,543.0,"middle"],"garden":[565.5,439.3,565.5,470.3,"middle"],"os":[313.0,464.1,313.0,495.1,"middle"],"symbolicmass":[442.1,256.5,442.1,235.5,"middle"],"lexicon":[341.9,247.4,341.9,278.4,"middle"],"equation":[366.9,363.6,366.9,394.6,"middle"],"cogsov":[420.7,477.3,420.7,456.3,"middle"],"eduproto":[329.0,523.2,308.0,528.2,"end"],"eve11":[574.6,278.9,574.6,309.9,"middle"],"nimbus":[553.7,495.6,574.7,500.6,"start"],"siblingsgame":[789.5,392.0,789.5,371.0,"middle"],"with":[723.8,458.3,723.8,489.3,"middle"],"versesyntax":[307.6,148.3,307.6,127.3,"middle"],"provenance":[409.3,199.3,430.3,204.3,"start"],"flare":[386.8,518.2,386.8,549.2,"middle"],"school":[92.6,454.0,129.1,439.5,"start"],"critinfra":[350.8,618.8,371.8,623.8,"start"],"wholives":[761.3,325.3,761.3,282.3,"middle"],"fieldgame":[645.7,522.9,666.7,527.9,"start"],"glyphonic":[517.7,103.8,517.7,134.8,"middle"],"mnemonic":[439.2,566.1,439.2,597.1,"middle"],"ontological":[501.3,423.3,480.3,428.3,"end"],"containment":[126.1,546.5,126.1,577.5,"middle"],"coherence":[266.7,694.0,266.7,725.0,"middle"],"novus":[100.2,411.8,100.2,380.8,"middle"],"opd":[546.1,581.3,567.1,586.3,"start"],"agents":[206.4,405.4,206.4,362.4,"middle"],"chromicles":[482.4,299.3,461.4,304.3,"end"],"glitchtarot":[663.5,66.0,663.5,97.0,"middle"],"floors":[911.1,359.8,911.1,390.8,"middle"],"weather":[598.3,371.1,577.3,376.1,"end"],"odyssey":[175.1,284.9,175.1,315.9,"middle"],"doors":[854.0,306.1,854.0,337.1,"middle"]};
+    this.NODES.forEach(function (n) { const p = this.POS[n.id]; if (p) { n.x = p[0]; n.y = p[1]; n.lx = p[2]; n.ly = p[3]; n.la = p[4]; } }, this);
     this.byId = {};
     this.NODES.forEach(function (n) { this.byId[n.id] = n; }, this);
   }
   go(space) { this.setState({ space: space, sel: null }); }
   componentDidMount() {
     const self = this;
-    fetch('lexicon-data.json').then(function (r) { return r.json(); }).then(function (d) {
-      const entries = d.entries.slice().sort(function (a, b) { return a.slug < b.slug ? -1 : 1; });
-      const fams = {};
-      entries.forEach(function (e) { (fams[e.family] = fams[e.family] || []).push(e); });
-      const famNames = Object.keys(fams).sort(function (a, b) { return fams[b].length - fams[a].length; });
-      const total = entries.length, CX = 600, CY = 450, pos = {}, famLabels = [];
-      let a0 = -Math.PI / 2;
-      famNames.forEach(function (fn) {
-        const list = fams[fn];
-        const span = 2 * Math.PI * list.length / total;
-        list.forEach(function (e, i) {
-          const ang = a0 + span * (i + 0.7) / (list.length + 0.4);
-          let h = 0; for (let k = 0; k < e.slug.length; k++) h = (h * 31 + e.slug.charCodeAt(k)) >>> 0;
-          const rad = 175 + (h % 1000) / 1000 * 200;
-          pos[e.slug] = { x: Math.round(CX + Math.cos(ang) * rad * 1.28), y: Math.round(CY + Math.sin(ang) * rad) };
-        });
-        if (list.length >= 3) {
-          const mid = a0 + span / 2;
-          famLabels.push({ name: fn, x: Math.round(CX + Math.cos(mid) * 428 * 1.28), y: Math.round(CY + Math.sin(mid) * 420) });
-        }
-        a0 += span;
-      });
-      self._lexPos = pos; self._famLabels = famLabels; self._famNames = famNames;
-      self.setState({ lex: entries });
-    });
+    fetch('lexicon-data.json').then(function (r) { return r.json(); }).then(function (d) { self.setState({ lex: d }); });
   }
   renderVals() {
     const s = this.state, self = this;
@@ -781,7 +780,8 @@ class Component extends DCLogic {
       const active = s.space === p[0];
       return { label: p[1], go: function () { self.go(p[0]); },
         bg: active ? 'var(--color-accent)' : 'transparent', fg: active ? 'var(--color-accent-100)' : 'var(--color-text)',
-        border: active ? 'var(--color-accent)' : 'var(--color-neutral-300)' };
+        border: active ? 'var(--color-accent)' : 'var(--color-neutral-300)',
+        hover: active ? 'var(--color-accent-700)' : 'var(--color-accent-100)' };
     });
     const threads = this.THREADS.map(function (t) {
       return { name: t.name, question: t.question, color: t.color,
@@ -823,10 +823,10 @@ class Component extends DCLogic {
     const labelLayer = shown.map(function (n) {
       const isDim = dim && !neighbors[n.id];
       return React.createElement('text', {
-        key: n.id, x: n.x, y: n.y + (n.big ? 44 : 38),
-        textAnchor: n.x < 160 ? 'start' : (n.x > 840 ? 'end' : 'middle'),
+        key: n.id, x: n.lx != null ? n.lx : n.x, y: n.ly != null ? n.ly : n.y + (n.big ? 40 : 34),
+        textAnchor: n.la || 'middle',
         opacity: isDim ? 0.22 : 1, fill: 'var(--color-neutral-800)',
-        style: { fontFamily: 'var(--font-body)', fontSize: '17px', fontWeight: 600, cursor: 'pointer' },
+        style: { fontFamily: 'var(--font-body)', fontSize: '15px', fontWeight: 600, cursor: 'pointer' },
         onClick: function () { self.setState({ sel: n.id }); }
       }, n.name);
     });
@@ -851,60 +851,124 @@ class Component extends DCLogic {
         select: function () { self.setState({ list: false, sel: n.id }); } };
     });
     const libShelves = this.LIB;
-    const lex = s.lex || [];
-    const lexPalette = ['#8a4fbe', '#2e5fc8', '#1f8a70', '#b4402f', '#4a4660', '#b88ade'];
-    const famColor = {};
-    (this._famNames || []).forEach(function (fn, i) { famColor[fn] = lexPalette[i % 6]; });
+    // ---------------------------------------------------------------- the Lexicon (data and layout come from lexicon-data.json)
+    const h = React.createElement;
+    const L = s.lex;
+    const lex = L ? L.entries : [];
     const lexById = {}; lex.forEach(function (e) { lexById[e.slug] = e; });
+    const famBy = {}; (L ? L.families : []).forEach(function (f, i) { famBy[f.key] = f; f.i = i; });
+    const citedBy = {}; lex.forEach(function (e) { e.rel.forEach(function (t) { (citedBy[t] = citedBy[t] || []).push(e.slug); }); });
+    const maxS = lex.reduce(function (m, e) { return Math.max(m, e.s); }, 1);
+    const hexRgb = function (c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; };
+    const mixC = function (a, b, t) { const x = hexRgb(a), y = hexRgb(b); return 'rgb(' + x.map(function (v, i) { return Math.round(v * t + y[i] * (1 - t)); }).join(',') + ')'; };
     const lexSelE = s.lexSel ? lexById[s.lexSel] : null;
+    const reach = {}, cites = {};
+    if (lexSelE) {
+      lexSelE.rel.forEach(function (t) { reach[t] = true; });
+      (citedBy[lexSelE.slug] || []).forEach(function (t) { cites[t] = true; });
+    }
     const q = (s.lexQ || '').toLowerCase();
     const lexMatch = function (e) { return (!q || e.title.toLowerCase().indexOf(q) >= 0 || e.slug.indexOf(q) >= 0) && (!s.lexVer || e.version === s.lexVer); };
-    const lexNbr = {};
-    if (lexSelE) {
-      lexNbr[lexSelE.slug] = true;
+    const filtering = !!q || !!s.lexVer;
+    const lit = function (e) { return lexSelE ? (e.slug === lexSelE.slug || reach[e.slug] || cites[e.slug]) : (!filtering || lexMatch(e)); };
+    const pick = function (slug) { return function () { self.setState({ lexSel: s.lexSel === slug ? null : slug }); }; };
+    const glyphAt = function (fam, cx, cy, size, fill) {
+      const sc = size / 100;
+      return h('path', { d: L.glyphPaths[fam], fill: fill, transform: 'translate(' + (cx - 50 * sc) + ',' + (cy - 50 * sc) + ') scale(' + sc + ')', style: { pointerEvents: 'none' } });
+    };
+    const view = s.lexView || 'table';
+    let lexFigure = null;
+
+    if (L && view === 'table') {
+      const GUT = 82, HEAD = 64, CW = 38, CH = 40, FG = 7, BG = 12, V3 = 22;
+      const colX = function (col, fam) { return GUT + col * CW + famBy[fam].i * FG; };
+      const W = GUT + L.table.cols * CW + (L.families.length - 1) * FG + 14;
+      let y = HEAD, kids = [];
+      const rowY = {};
+      L.releases.forEach(function (r) {
+        rowY[r.v] = y;
+        const bandH = r.rows ? r.rows * CH : V3;
+        kids.push(h('line', { key: 'rl' + r.v, x1: 10, x2: W - 10, y1: y - BG / 2, y2: y - BG / 2, stroke: '#e7e2d7', strokeWidth: 1 }));
+        kids.push(h('text', { key: 'rv' + r.v, x: 14, y: y + (r.rows ? 18 : 15), fill: '#1d1a2e', style: { fontFamily: 'var(--font-heading)', fontSize: '16px', fontWeight: 600 } }, r.v));
+        if (r.rows) kids.push(h('text', { key: 'rd' + r.v, x: 14, y: y + 33, fill: '#8a8699', style: { fontFamily: 'var(--font-body)', fontSize: '10.5px' } }, r.label));
+        else kids.push(h('text', { key: 'rd' + r.v, x: 46, y: y + 15, fill: '#8a8699', style: { fontFamily: 'var(--font-body)', fontSize: '11px', fontStyle: 'italic' } }, r.label + ': a refinement release, no new terms'));
+        y += bandH + BG;
+      });
+      const H = y + 6;
+      L.families.forEach(function (f) {
+        const x0 = colX(f.col, f.key), x1 = x0 + f.width * CW - 3;
+        kids.push(h('g', { key: 'fh' + f.key },
+          h('title', null, f.name + ' · ' + f.count + ' terms'),
+          h('rect', { x: x0, y: 6, width: x1 - x0, height: HEAD - 16, fill: 'transparent' }),
+          glyphAt(f.key, (x0 + x1) / 2, 28, 22, f.color),
+          h('rect', { x: x0, y: HEAD - 13, width: x1 - x0, height: 3, rx: 1.5, fill: f.color })));
+      });
       lex.forEach(function (e) {
-        if (e.rel.indexOf(lexSelE.slug) >= 0) lexNbr[e.slug] = true;
-        if (lexSelE.rel.indexOf(e.slug) >= 0) lexNbr[e.slug] = true;
+        const f = famBy[e.family];
+        const x = colX(e.tc, e.family), yy = rowY[e.version] + (e.tr - L.releases.find(function (r) { return r.v === e.version; }).row) * CH;
+        const t = 0.1 + 0.55 * Math.sqrt(e.s / maxS);
+        const dark = t > 0.4;
+        const isSel = lexSelE && lexSelE.slug === e.slug;
+        let stroke = mixC(f.color, '#ffffff', 0.55), sw = 1.2, dash = e.provisional ? '3 2.5' : null;
+        if (isSel) { stroke = '#1d1a2e'; sw = 3; dash = null; }
+        else if (lexSelE && reach[e.slug]) { stroke = '#1d1a2e'; sw = 2.2; dash = null; }
+        else if (lexSelE && cites[e.slug]) { stroke = '#8a4fbe'; sw = 2.2; dash = null; }
+        kids.push(h('g', { key: e.slug, onClick: pick(e.slug), style: { cursor: 'pointer' }, opacity: lit(e) ? 1 : 0.16 },
+          h('title', null, e.n + ' · ' + e.title + ' · cited by ' + e.s + ', reaches for ' + e.c + (e.provisional ? ' · family provisional' : '')),
+          h('rect', { x: x + 1, y: yy + 1, width: CW - 5, height: CH - 5, rx: 3, fill: mixC(f.color, '#ffffff', t), stroke: stroke, strokeWidth: sw, strokeDasharray: dash }),
+          h('text', { x: x + 4, y: yy + 11, fill: dark ? 'rgba(255,255,255,0.85)' : '#6b6780', style: { fontFamily: 'var(--font-body)', fontSize: '8.5px', fontVariantNumeric: 'tabular-nums' } }, String(e.n)),
+          glyphAt(e.family, x + 1 + (CW - 5) / 2, yy + 1 + (CH - 5) / 2 + 3, 15, dark ? '#ffffff' : f.color)));
       });
+      lexFigure = h('svg', { viewBox: '0 0 ' + W + ' ' + H, style: { display: 'block', width: '100%', minWidth: '880px', height: 'auto' }, role: 'img', 'aria-label': 'The Verse-al Lexicon as a periodic table: ' + lex.length + ' terms, families as columns, releases as rows' }, kids);
     }
-    const P = this._lexPos || {};
-    const lexNodes = lex.filter(function (e) { return P[e.slug]; }).map(function (e) {
-      const isSel = lexSelE && lexSelE.slug === e.slug;
-      const op = lexSelE ? (lexNbr[e.slug] ? 1 : 0.13) : (lexMatch(e) ? 1 : 0.1);
-      return { x: P[e.slug].x, y: P[e.slug].y, r: 6 + Math.min(e.rel.length * 1.1, 9),
-        fill: famColor[e.family] || '#4a4660', op: op,
-        stroke: isSel ? '#1d1a2e' : 'none', sw: isSel ? 3 : 0,
-        select: function () { self.setState({ lexSel: e.slug }); } };
-    });
-    const lexEdges = [];
-    lex.forEach(function (e) {
-      e.rel.forEach(function (r) {
-        if (e.slug < r && P[e.slug] && P[r]) {
-          const lit = lexSelE && (e.slug === lexSelE.slug || r === lexSelE.slug);
-          lexEdges.push({ x1: P[e.slug].x, y1: P[e.slug].y, x2: P[r].x, y2: P[r].y, op: lexSelE ? (lit ? 0.8 : 0.05) : 0.16 });
-        }
+
+    if (L && view === 'network') {
+      const N = L.network, kids = [];
+      lex.forEach(function (e) {
+        e.rel.forEach(function (t) {
+          const b = lexById[t]; if (!b) return;
+          let op = lexSelE ? 0.025 : (filtering ? (lexMatch(e) && lexMatch(b) ? 0.3 : 0.03) : 0.07), col = '#8a8699', w = 1;
+          if (lexSelE && e.slug === lexSelE.slug) { op = 0.75; col = '#1d1a2e'; w = 1.4; }
+          else if (lexSelE && t === lexSelE.slug) { op = 0.7; col = '#8a4fbe'; w = 1.4; }
+          kids.push(h('line', { key: e.slug + '>' + t, x1: e.nx, y1: e.ny, x2: b.nx, y2: b.ny, stroke: col, strokeWidth: w, opacity: op }));
+        });
       });
-    });
-    const lexLabelEls = (this._famLabels || []).map(function (fl) {
-      return React.createElement('text', { key: 'f-' + fl.name, x: fl.x, y: fl.y, textAnchor: 'middle',
-        fill: '#8a8699', style: { fontFamily: '"Fraunces", Georgia, serif', fontStyle: 'italic', fontSize: '19px' } }, fl.name);
-    });
-    if (lexSelE && P[lexSelE.slug]) {
-      Object.keys(lexNbr).forEach(function (slug) {
-        const e = lexById[slug]; if (!e || !P[slug]) return;
-        const isSel = slug === lexSelE.slug;
-        lexLabelEls.push(React.createElement('text', { key: 'n-' + slug, x: P[slug].x, y: P[slug].y - (isSel ? 16 : 12),
-          textAnchor: 'middle', fill: '#1d1a2e',
-          style: { fontFamily: '"Inter", sans-serif', fontSize: isSel ? '17px' : '13px', fontWeight: 600, cursor: 'pointer' },
-          onClick: function () { self.setState({ lexSel: slug }); } }, e.title));
+      N.familyLabels.forEach(function (fl) {
+        const f = famBy[fl.family];
+        kids.push(h('text', { key: 'fl' + fl.family, x: fl.x, y: fl.y, textAnchor: 'middle', fill: mixC(f.color, '#1d1a2e', 0.85), opacity: lexSelE ? 0.35 : 0.95,
+          style: { fontFamily: '"Fraunces", Georgia, serif', fontStyle: 'italic', fontSize: '16px', pointerEvents: 'none' } }, fl.name));
       });
+      lex.forEach(function (e) {
+        const f = famBy[e.family], isSel = lexSelE && lexSelE.slug === e.slug;
+        kids.push(h('g', { key: 'n' + e.slug, onClick: pick(e.slug), style: { cursor: 'pointer' }, opacity: lit(e) ? 1 : 0.14 },
+          h('title', null, e.n + ' · ' + e.title + ' · cited by ' + e.s + ', reaches for ' + e.c),
+          h('circle', { cx: e.nx, cy: e.ny, r: e.nr, fill: e.provisional ? mixC(f.color, '#ffffff', 0.55) : f.color,
+            stroke: isSel ? '#1d1a2e' : (e.provisional ? f.color : '#ffffff'), strokeWidth: isSel ? 3 : (e.provisional ? 1.5 : 1), strokeDasharray: e.provisional && !isSel ? '3 2' : null })));
+      });
+      lex.forEach(function (e) {
+        const show = lexSelE ? (e.slug === lexSelE.slug || reach[e.slug] || cites[e.slug]) : (e.lab && (!filtering || lexMatch(e)));
+        if (!show) return;
+        let x, y, anchor;
+        if (e.lab && !lexSelE) { x = e.lab[0]; y = e.lab[1]; anchor = e.lab[2]; }
+        else { x = e.nx; y = e.ny - e.nr - 4; anchor = 'middle'; }
+        const big = lexSelE && e.slug === lexSelE.slug;
+        kids.push(h('text', { key: 't' + e.slug, x: x, y: y, textAnchor: anchor, fill: '#1d1a2e', onClick: pick(e.slug),
+          style: { fontFamily: '"Inter", sans-serif', fontSize: big ? '17px' : '12.5px', fontWeight: 600, cursor: 'pointer', paintOrder: 'stroke', stroke: '#ffffff', strokeWidth: 3, strokeLinejoin: 'round' } }, e.title));
+      });
+      lexFigure = h('svg', { viewBox: '0 0 ' + N.w + ' ' + N.h, style: { display: 'block', width: '100%', minWidth: '640px', height: 'auto' }, role: 'img', 'aria-label': 'The Verse-al Lexicon as a network of the links between its entries' }, kids);
     }
-    const lexVers = ['v1', 'v2', 'v4', 'v5', 'v6', 'v7', 'v8'];
+
+    const lexVers = L ? L.releases.filter(function (r) { return r.rows; }).map(function (r) { return r.v; }) : [];
     const lexChips = [{ label: 'All', key: null }].concat(lexVers.map(function (v) { return { label: v, key: v }; })).map(function (c) {
-      const active = s.lexVer === c.key;
+      const active = (s.lexVer || null) === c.key;
       return { label: c.label, bg: active ? 'var(--color-neutral-200)' : 'var(--color-neutral-100)',
         border: active ? 'var(--color-neutral-500)' : 'var(--color-neutral-200)',
         go: function () { self.setState({ lexVer: c.key }); } };
+    });
+    const lexViews = [['table', 'Table'], ['network', 'Network'], ['index', 'Index']].map(function (p) {
+      const active = view === p[0];
+      return { label: p[1], bg: active ? 'var(--color-accent)' : 'var(--color-neutral-100)', fg: active ? '#ffffff' : 'var(--color-text)',
+        go: function () { self.setState({ lexView: p[0] }); } };
     });
     const lexEssays = {
       death: ['Death Beyond the Gate', 'https://www.lilithandeve.co.uk/p/death-beyond-the-gate'],
@@ -912,21 +976,36 @@ class Component extends DCLogic {
       consent: ['Consent Beyond the Gate', 'https://www.lilithandeve.co.uk/p/consent-beyond-the-gate'],
       'machine-dreaming': ['Dreams Beyond the Gate', 'https://www.lilithandeve.co.uk/p/dreams-beyond-the-gate']
     };
+    const REG = { mechanic: '⚙ mechanic', poetic: '🜂 poetic', speculative: '✶ speculative' };
+    const termBtn = function (slug) {
+      const t = lexById[slug], f = famBy[t.family];
+      return { name: t.title, glyph: t.glyph, color: f.color, go: function () { self.setState({ lexSel: slug }); } };
+    };
     let lexSelObj = null;
     if (lexSelE) {
-      const ess = lexEssays[lexSelE.slug];
+      const ess = lexEssays[lexSelE.slug], f = famBy[lexSelE.family];
+      const byTitle = function (a, b) { return lexById[a].title < lexById[b].title ? -1 : 1; };
       lexSelObj = { hasEssay: !!ess, essayLabel: ess ? ess[0] : '', essayUrl: ess ? ess[1] : '',
-        glyph: lexSelE.glyph, title: lexSelE.title,
-        def: lexSelE.def || 'No short definition captured \u2014 see the full entry in the lexicon repository.',
-        chips: [lexSelE.family + ' family', 'introduced ' + lexSelE.version].concat(lexSelE.status ? [lexSelE.status] : []).concat(lexSelE.domains.slice(0, 3)),
-        relations: lexSelE.rel.map(function (r) {
-          return { name: (lexById[r] || {}).title || r, go: function () { self.setState({ lexSel: r }); } };
-        }) };
+        glyph: lexSelE.glyph, title: lexSelE.title, color: f.color, n: lexSelE.n, slug: lexSelE.slug,
+        def: lexSelE.def || 'No short definition captured; see the full entry.',
+        s: lexSelE.s, c: lexSelE.c,
+        chips: [f.name, 'entered ' + lexSelE.version].concat(lexSelE.dims.map(function (d) { return REG[d]; }))
+          .concat(lexSelE.provisional ? ['family provisional'] : []).concat(lexSelE.domains.slice(0, 3)),
+        reaches: lexSelE.rel.slice().sort(byTitle).map(termBtn),
+        cited: (citedBy[lexSelE.slug] || []).slice().sort(byTitle).map(termBtn),
+        hasCited: (citedBy[lexSelE.slug] || []).length > 0 };
     }
-    const lexRows = lex.filter(lexMatch).map(function (e) {
-      return { glyph: e.glyph, title: e.title, family: e.family, version: e.version, def: e.def || '',
-        select: function () { self.setState({ lexList: false, lexSel: e.slug }); } };
+    const lexRows = lex.filter(lexMatch).slice().sort(function (a, b) { return a.title.toLowerCase() < b.title.toLowerCase() ? -1 : 1; }).map(function (e) {
+      const f = famBy[e.family];
+      return { n: e.n, glyph: e.glyph, color: f.color, title: e.title, family: f.name, border: e.provisional ? 'dashed' : 'solid',
+        meta: e.version + ' · cited by ' + e.s + ' · reaches for ' + e.c, def: e.def || '',
+        select: function () { self.setState({ lexView: 'table', lexSel: e.slug }); } };
     });
+    const lexIntro = L ? (lex.length + ' terms in ' + L.families.length + ' families, entered over nine releases. The table sets them out as the periodic table does: each column a family, each row a release. The network shows the links the entries draw between themselves.') : '';
+    const lexPanelTitle = view === 'network' ? 'A vocabulary in relation' : 'A vocabulary with structure';
+    const lexPanelText = view === 'network'
+      ? 'Each circle is a term in its family colour, grouped with its family and sized by how often other entries cite it. Each line is a link one entry makes to another.'
+      : 'Each square is a term: its number, its family glyph, and a depth of colour that grows with how often it is cited. Columns are the nineteen families, rows the releases in which terms entered the lexicon.';
     return {
       navItems: navItems, threads: threads, chips: chips, nodes: nodes, edges: edges, labelLayer: labelLayer,
       isThreshold: s.space === 'threshold', isField: s.space === 'field', isLexicon: s.space === 'lexicon',
@@ -938,14 +1017,15 @@ class Component extends DCLogic {
       goTraceNode: function () { self.setState({ space: 'field', thread: null, sel: 'cogsov', list: false }); },
       goTrace2Node: function () { self.setState({ space: 'field', thread: null, sel: 'opd', list: false }); },
       listRows: listRows, libShelves: libShelves,
-      lexCount: lex.length, lexQ: s.lexQ, lexLoading: !s.lex,
+      lexIntro: lexIntro, lexQ: s.lexQ, lexLoading: !s.lex,
       lexSearch: function (e) { self.setState({ lexQ: e.target.value }); },
-      lexChips: lexChips, lexNodes: lexNodes, lexEdges: lexEdges, lexLabels: lexLabelEls,
+      lexChips: lexChips, lexViews: lexViews, lexFigure: lexFigure,
+      lexGridCols: view === 'network' ? 'minmax(0, 1fr) 360px' : 'minmax(0, 1fr)',
       lexHasSel: !!lexSelObj, lexNoSel: !lexSelObj, lexSel: lexSelObj || {},
+      lexPanelTitle: lexPanelTitle, lexPanelText: lexPanelText,
+      lexLegend: L ? L.families.map(function (f) { return { glyph: f.glyph, name: f.name, color: f.color, count: f.count }; }) : [],
       lexClear: function () { self.setState({ lexSel: null }); },
-      lexToggle: function () { self.setState({ lexList: !s.lexList }); },
-      lexListLabel: s.lexList ? 'Show as constellation' : 'Show as index',
-      lexShowMap: !!s.lex && !s.lexList, lexShowList: !!s.lex && s.lexList, lexRows: lexRows
+      lexShowMap: !!s.lex && view !== 'index', lexShowList: !!s.lex && view === 'index', lexRows: lexRows
     };
   }
 }

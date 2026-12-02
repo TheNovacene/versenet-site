@@ -18,7 +18,9 @@ Three places describe the field and should agree:
 
 ## Updating the lexicon
 
-`lexicon-data.json` is generated from the entries in TheNovacene/verse-al-lexicon. When the lexicon grows, regenerate it in the design project and re-commit.
+`lexicon-data.json` is generated from the entries in TheNovacene/verse-al-lexicon by `gen_lexicon.py` (kept with the project notes, not in this repository). It holds everything the Lexicon page draws: each entry with its family, release, registers, short definition, links out and cited-by count; the square of every term in the table view (families as columns, releases as rows, numbered as the periodic-table poster); and the position of every term and label in the network view. The page itself only renders. When the lexicon grows, regenerate the file and re-commit.
+
+The Field's node and label positions are the `POS` table in `index.html`, computed by `field_layout.py` (also kept with the project notes) from the nodes and relationships. When a node is added, rerun it; a node missing from `POS` keeps its own `x` and `y`.
 
 ## Podcast
 
