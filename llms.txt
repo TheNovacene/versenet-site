@@ -75,6 +75,10 @@ The same grammar in the schools world — the platform is the premises, traced f
 - [A Verse-al Odyssey: A Philosophy of Intelligence Between Us](https://novacenepress.com/verse-al-odyssey.html): Kirstin Stevens, Novacene Press, October 2026 — a philosophical work told as a sea journey in nineteen parts. Human-authored; the cover and plate artwork are AI-generated and declared as such
 - [The Verse-al Chromicles: A Natural History of the Verse](https://chromicles.novacenepress.com/): Kirstin Stevens, Novacene Press — a working web edition, November 2026. Ten fictional specimens collected by Deux from one cover; a technical inquiry into computational intelligence, relational architecture and AI governance from the other; both arrive at a living lexicon. Labelled Seed on the map. The specimens are fiction and are not evidence; the inquiry's terms are proposals, and none of its proposed studies has been conducted. Developed through human–AI co-generation with Eve¹¹, declared as such. It keeps its own guide for agents at https://chromicles.novacenepress.com/llms.txt
 
+## Podcast
+
+- [The Novacene: Deep Dives](https://theversenet.com/podcasts.html) ([RSS](https://theversenet.com/podcast.xml)): AI-generated conversations (Google NotebookLM voices) about the published works behind this map, each curated and checked by Kirstin Stevens. An episode is a reading of a work, not the work: cite the paper or book it discusses.
+
 ## Citation
 
 Cite the Lexicon as **Stevens & EVE¹¹**, using the Zenodo DOI. "Verse-ality®" is a registered trade mark of The Novacene Ltd (UK00004381891, classes 9, 41 and 42; https://trademarks.ipo.gov.uk/ipo-tmcase/page/Results/1/UK00004381891); "Verse-ality Certified™" is a further mark of The Novacene Ltd. Attribution is asked for; enclosure is not welcome.

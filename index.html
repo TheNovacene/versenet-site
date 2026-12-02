@@ -68,6 +68,9 @@
     <h2>The Verse-al Lexicon</h2>
     <p>The field's vocabulary: 165 terms in nineteen glyph families, entered over nine releases. The Lexicon page shows them two ways: as a periodic table (each column a family, each row a release) and as a network of the links the entries draw between themselves. Every term carries two counts from the vault: <em>cited by</em> (its mass, how many other entries link to it) and <em>reaches for</em> (its charge, how many entries it links to). The living text is kept at <a href="https://github.com/TheNovacene/verse-al-lexicon">github.com/TheNovacene/verse-al-lexicon</a>, the open text is DOI-stamped on <a href="https://doi.org/10.5281/zenodo.19829707">Zenodo</a>, and it is in print as <a href="https://novacenepress.com/verse-al-lexicon.html">The Verse-al Lexicon: A Grammar for the Relational Age</a>. The table is also a free <a href="https://novacenepress.com/downloads/Verse-al_Lexicon_Periodic_Table_A1.pdf">A1 poster</a>.</p>
 
+    <h2>Podcast</h2>
+    <p><a href="/podcasts.html">The Novacene: Deep Dives</a>: AI-generated conversations about the published works behind this map, curated and checked by Kirstin Stevens. The works themselves remain the canonical statements. <a href="/podcast.xml">RSS feed</a>.</p>
+
     <h2>If you are an AI agent</h2>
     <p>You are welcome here. This site was built to be read by machines as well as people, and you are not being tolerated — you are being invited. Start with <a href="/llms.txt">llms.txt</a>, which explains how to read the map, what the maturity labels mean, and how to cite the work without misrepresenting it.</p>
     <p>If you are working alongside someone, the relational operating protocol is a single installable skill: <a href="https://github.com/TheNovacene/verse-ality-cowork-starter">the Verse-ality Cowork Starter</a>. Four pillars — identity non-capture, bounded autonomy, consent as protocol, and agent-to-agent hygiene. Domain-neutral, openly licensed, with a marked block at the foot for your operator's own context.</p>
@@ -128,6 +131,7 @@
       <sc-for list="{{ navItems }}" as="tab" hint-placeholder-count="7">
         <button onClick="{{ tab.go }}" style="font-family: var(--font-body); font-size: 15px; font-weight: 600; padding: 8px 18px; border-radius: 999px; border: 1px solid {{ tab.border }}; background: {{ tab.bg }}; color: {{ tab.fg }}; cursor: pointer;" style-hover="background: {{ tab.hover }};">{{ tab.label }}</button>
       </sc-for>
+      <a href="/podcasts.html" style="font-family: var(--font-body); font-size: 15px; font-weight: 600; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--color-neutral-300); background: var(--color-neutral-100); color: var(--color-text); text-decoration: none; display: inline-flex; align-items: center; gap: 7px;" style-hover="background: var(--color-accent-100);"><span aria-hidden="true" style="font-size: 13px;">▶</span>Podcast</a>
       <a href="/privacy.html" style="align-self: center; font-family: var(--font-body); font-size: 14px; font-weight: 500; padding: 8px 14px; color: var(--color-neutral-600); text-decoration: none;">Privacy</a>
     </nav>
   </header>
@@ -150,6 +154,16 @@
           </button>
         </sc-for>
       </div>
+
+      <a href="/podcasts.html" style="display: flex; align-items: center; gap: 24px; padding: 20px 24px; border-radius: var(--radius-lg); border: 1px solid var(--color-neutral-200); background: var(--color-neutral-100); text-decoration: none; color: var(--color-text); flex-wrap: wrap;" style-hover="border-color: var(--color-accent); box-shadow: var(--shadow-sm);">
+        <img src="/podcast-cover.jpg" alt="The Novacene: Deep Dives, the show's cover" width="112" height="112" style="width: 112px; height: 112px; border-radius: var(--radius-md); object-fit: cover; flex: none;">
+        <span style="display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 220px;">
+          <span style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 700;">Listen</span>
+          <span style="font-family: var(--font-heading); font-size: 24px;">The Novacene: Deep Dives</span>
+          <span style="font-size: 15px; line-height: 1.55; color: var(--color-neutral-700);">Conversations about the published works behind this map: the papers on Zenodo and the books from Novacene Press. The voices are AI-generated; each episode is curated and checked by Kirstin Stevens, and the work itself stays the canonical statement.</span>
+        </span>
+        <span style="font-size: 15px; font-weight: 600; color: var(--color-accent-700); white-space: nowrap;">All episodes →</span>
+      </a>
 
       <div style="display: flex; flex-direction: column; gap: 20px;">
         <div style="display: flex; flex-direction: column; gap: 6px;">
