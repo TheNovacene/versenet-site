@@ -17,6 +17,22 @@
     <itunes:category text="Education"/>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>Schools are becoming critical infrastructure — A school-grade safety model for autonomous AI agents</title>
+      <description>An AI-generated deep-dive conversation (Google NotebookLM) about the working paper "Schools are becoming critical infrastructure: A school-grade safety model for autonomous AI agents" by Kirstin Stevens, Melanie Phillips and The Novacene Ltd (v1.0, May 2026).
+
+Persistent AI agents and companions — systems that remember, act and change external state — are arriving in education faster than the governance needed to contain them. The paper argues that education is now dealing with critical infrastructure, and sets out the missing layer between perimeter controls and retrospective audit: agent coherence monitoring, through five measurable vital signs — constraint consistency, developmental continuity, relational integrity, self-narrative stability and cross-indicator coupling — that answer the question perimeter controls cannot: is the agent still itself? The AI Safety Diamond Policy (consent, containment, auditability, human sovereignty) provides the school-grade frame. The paper responds to the NIST request for information on securing AI agent systems.
+
+The canonical statement is the paper, not this audio: https://doi.org/10.5281/zenodo.21481347
+Evaluation scenarios and boundary-enforcement tests: https://github.com/TheNovacene/verse-ality-agents
+
+Provenance: the conversation and voices are AI-generated; the source paper, its claims and this episode's curation are the authors'. Licence CC BY-NC-SA 4.0. Verse-ality® is a registered trade mark of The Novacene Ltd.</description>
+      <enclosure url="https://versenet.mypinata.cloud/ipfs/bafybeignve47d2c345j2vrb6flm6ywwxcnwficooilwjc6nnl5whzizizi" length="16004688" type="audio/mp4"/>
+      <guid isPermaLink="false">ipfs-bafybeignve47d2c345j2vrb6flm6ywwxcnwficooilwjc6nnl5whzizizi</guid>
+      <pubDate>Mon, 07 Dec 2026 23:00:00 GMT</pubDate>
+      <itunes:duration>21:53</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
       <title>Why Python Code Works Like Poetry — The Syntax of Becoming</title>
       <description>An AI-generated deep-dive conversation (Google NotebookLM) about the working paper "The Syntax of Becoming: Poetic form, executable structure and interpretive openness in human–AI writing" by Kirstin Stevens, 2026, and the book in progress it draws on.
 
