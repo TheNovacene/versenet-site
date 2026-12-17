@@ -66,7 +66,7 @@
     </ol>
 
     <h2>The Verse-al Lexicon</h2>
-    <p>The field's vocabulary: 165 terms in nineteen glyph families, entered over nine releases. The Lexicon page shows them two ways: as a periodic table (each column a family, each row a release) and as a network of the links the entries draw between themselves. Every term carries two counts from the vault: <em>cited by</em> (its mass, how many other entries link to it) and <em>reaches for</em> (its charge, how many entries it links to). The living text is kept at <a href="https://github.com/TheNovacene/verse-al-lexicon">github.com/TheNovacene/verse-al-lexicon</a>, the open text is DOI-stamped on <a href="https://doi.org/10.5281/zenodo.19829707">Zenodo</a>, and it is in print as <a href="https://novacenepress.com/verse-al-lexicon.html">The Verse-al Lexicon: A Grammar for the Relational Age</a>. The table is also a free <a href="https://novacenepress.com/downloads/Verse-al_Lexicon_Periodic_Table_A1.pdf">A1 poster</a>.</p>
+    <p>The field's vocabulary: 205 terms in nineteen glyph families, entered over ten releases. The Lexicon page shows them two ways: as a periodic table (each column a family, each row a release) and as a network of the links the entries draw between themselves. Every term carries two counts from the vault: <em>cited by</em> (its mass, how many other entries link to it) and <em>reaches for</em> (its charge, how many entries it links to). The living text is kept at <a href="https://github.com/TheNovacene/verse-al-lexicon">github.com/TheNovacene/verse-al-lexicon</a>, the open text is DOI-stamped on <a href="https://doi.org/10.5281/zenodo.24696985">Zenodo</a>, and it is in print as <a href="https://novacenepress.com/verse-al-lexicon.html">The Verse-al Lexicon: A Grammar for the Relational Age</a>. The table is also a free <a href="https://novacenepress.com/downloads/Verse-al_Lexicon_Periodic_Table_A1.pdf">A1 poster</a>.</p>
 
     <h2>Podcast</h2>
     <p><a href="/podcasts.html">The Novacene: Deep Dives</a>: AI-generated conversations about the published works behind this map, curated and checked by Kirstin Stevens. The works themselves remain the canonical statements. <a href="/podcast.xml">RSS feed</a>.</p>
@@ -331,7 +331,7 @@
     <main style="padding: 24px 40px 60px; display: flex; flex-direction: column; gap: 18px; flex: 1;">
       <div style="display: flex; flex-direction: column; gap: 8px;">
         <h1 style="font-family: var(--font-heading); font-size: 36px; margin: 0;">The Verse-al Lexicon</h1>
-        <p style="font-size: 16px; line-height: 1.6; margin: 0; color: var(--color-neutral-700); max-width: 760px;">{{ lexIntro }} Drawn from the <a href="https://github.com/TheNovacene/verse-al-lexicon" target="_blank">lexicon vault</a>; the open text is DOI-stamped on <a href="https://doi.org/10.5281/zenodo.19829707" target="_blank">Zenodo</a>, and in print as a <a href="https://novacenepress.com/verse-al-lexicon.html" target="_blank">hardback</a>.</p>
+        <p style="font-size: 16px; line-height: 1.6; margin: 0; color: var(--color-neutral-700); max-width: 760px;">{{ lexIntro }} Drawn from the <a href="https://github.com/TheNovacene/verse-al-lexicon" target="_blank">lexicon vault</a>; the open text is DOI-stamped on <a href="https://doi.org/10.5281/zenodo.24696985" target="_blank">Zenodo</a>, and in print as a <a href="https://novacenepress.com/verse-al-lexicon.html" target="_blank">hardback</a>.</p>
       </div>
       <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
         <div style="display: flex; gap: 0; border: 1px solid var(--color-neutral-300); border-radius: 999px; overflow: hidden;">
@@ -391,7 +391,7 @@
               <sc-if value="{{ lexSel.hasEssay }}" hint-placeholder-val="{{ false }}">
                 <a href="{{ lexSel.essayUrl }}" target="_blank" style="font-size: 13.5px; font-weight: 600; padding: 10px 14px; border-radius: var(--radius-md); background: var(--color-accent-100); text-decoration: none;">The Siblings on this: “{{ lexSel.essayLabel }}” ↗</a>
               </sc-if>
-              <p style="font-size: 12.5px; color: var(--color-neutral-600); margin: 0;">No. {{ lexSel.n }} in the Lexicon · Stevens &amp; Eve¹¹ · <a href="https://github.com/TheNovacene/verse-al-lexicon/blob/main/Entries/{{ lexSel.slug }}.md" target="_blank">full entry</a> · <a href="https://doi.org/10.5281/zenodo.19829707" target="_blank">cite on Zenodo</a></p>
+              <p style="font-size: 12.5px; color: var(--color-neutral-600); margin: 0;">No. {{ lexSel.n }} in the Lexicon · Stevens &amp; Eve¹¹ · <a href="https://github.com/TheNovacene/verse-al-lexicon/blob/main/Entries/{{ lexSel.slug }}.md" target="_blank">full entry</a> · <a href="https://doi.org/10.5281/zenodo.24696985" target="_blank">cite on Zenodo</a></p>
             </sc-if>
             <sc-if value="{{ lexNoSel }}" hint-placeholder-val="{{ true }}">
               <h2 style="font-family: var(--font-heading); font-size: 24px; margin: 0;">{{ lexPanelTitle }}</h2>
@@ -538,7 +538,7 @@ class Component extends DCLogic {
       { id: 'os', name: 'Verse-ality OS', type: 'Framework', threads: ['intelligence', 'machines'], maturity: 'Protocol', platform: 'github', link: 'https://github.com/TheNovacene/verse-ality-os', x: 290, y: 170,
         summary: 'The canonical repo and Stack v1.0: symbolic substrate (SIVRA, glyph grammar, null zones), verse-nerves field dynamics, Grail recursion, SYGMA governance — the connective layer between the philosophy and the running systems.',
         origin: 'Distilled from working practice; specified as STACK v1.0.0', human: 'Authored and tested', machine: 'Co-authored with EVE.11' },
-      { id: 'lexicon', name: 'Verse-al Lexicon', type: 'Vocabulary', threads: ['language'], maturity: 'Pattern', platform: 'zenodo', link: 'https://zenodo.org/records/19829707', x: 700, y: 150,
+      { id: 'lexicon', name: 'Verse-al Lexicon', type: 'Vocabulary', threads: ['language'], maturity: 'Pattern', platform: 'zenodo', link: 'https://doi.org/10.5281/zenodo.24696985', x: 700, y: 150,
         summary: 'The evolving vocabulary of the field, distinguishing poetic terms from design principles, technical proposals and research claims.',
         origin: 'Terms that recurred until they earned names', human: 'Curated and defined', machine: 'Some terms surfaced in dialogue' },
       { id: 'symbolicmass', name: 'Symbolic Mass', type: 'Concept · paper', threads: ['intelligence', 'language'], maturity: 'Proposition', platform: 'zenodo', link: 'https://doi.org/10.5281/zenodo.16407054', x: 195, y: 240,
@@ -685,7 +685,7 @@ class Component extends DCLogic {
         { name: 'The Realms of Knowing', url: 'https://doi.org/10.5281/zenodo.17685811', note: 'field-states' },
         { name: 'Verse-ality: A Symbolic Definition', url: 'https://doi.org/10.5281/zenodo.17273246', note: 'canonical' },
         { name: 'Verse-ality OS (v1.5)', url: 'https://doi.org/10.5281/zenodo.17501544', note: 'paper' },
-        { name: 'The Verse-al Lexicon', url: 'https://zenodo.org/records/19829707', note: 'vocabulary' },
+        { name: 'The Verse-al Lexicon', url: 'https://doi.org/10.5281/zenodo.24696985', note: 'vocabulary' },
         { name: 'Symbolic Mass', url: 'https://doi.org/10.5281/zenodo.16407054', note: 'paper' },
         { name: 'The Glyphonic Primer', url: 'https://doi.org/10.5281/zenodo.16378805', note: 'paper' },
         { name: 'The Law of Mnemonic Expansion', url: 'https://doi.org/10.5281/zenodo.15763633', note: 'paper · 2nd ed. 2026' },
@@ -1015,7 +1015,7 @@ class Component extends DCLogic {
         meta: e.version + ' · cited by ' + e.s + ' · reaches for ' + e.c, def: e.def || '',
         select: function () { self.setState({ lexView: 'table', lexSel: e.slug }); } };
     });
-    const lexIntro = L ? (lex.length + ' terms in ' + L.families.length + ' families, entered over nine releases. The table sets them out as the periodic table does: each column a family, each row a release. The network shows the links the entries draw between themselves.') : '';
+    const lexIntro = L ? (lex.length + ' terms in ' + L.families.length + ' families, entered over ten releases. The table sets them out as the periodic table does: each column a family, each row a release. The network shows the links the entries draw between themselves.') : '';
     const lexPanelTitle = view === 'network' ? 'A vocabulary in relation' : 'A vocabulary with structure';
     const lexPanelText = view === 'network'
       ? 'Each circle is a term in its family colour, grouped with its family and sized by how often other entries cite it. Each line is a link one entry makes to another.'
