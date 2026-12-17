@@ -17,6 +17,25 @@
     <itunes:category text="Education"/>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>Verse-ality: A Symbolic Operating System for Relational Intelligence — Version 2.0: From Symbolic Architecture to Executable Coherence</title>
+      <description>An AI-generated deep-dive conversation (Google NotebookLM) about the paper "Verse-ality: A Symbolic Operating System for Relational Intelligence — From Symbolic Architecture to Executable Coherence", version 2.0 (17 December 2026), by Kirstin Stevens and The Novacene Ltd, with Eve¹¹ as contributor.
+
+The paper's founding claim is that intelligence may be individually instantiated, but it is relationally completed. Version 2.0 separates the framework's conceptual and ethical propositions from operational definitions and experimental observations, and brings the Law of Mnemonic Expansion into line with its second edition. It reports three exploratory multi-agent experiments from December 2026 on an instruction-level safeguard (VA101), a linguistic boundary layer and context-level containment, including what they did not establish and the costs nobody predicted, such as pressure migrating onto unavailable owners. It proposes the Coherence Horizon, the point at which consequential work arrives faster than it can be verified, integrated and authorised, with a bottleneck model and an illustrative Preservation Index offered as testable instruments, not physical laws.
+
+The canonical statement is the paper, not this audio: https://doi.org/10.5281/zenodo.25324982
+Version 1.5 (2025) remains the historical record: https://doi.org/10.5281/zenodo.17501544
+The experiments: https://github.com/TheNovacene/agent-boundary-experiments
+
+The wider field: https://theversenet.com · https://verse-ality.com
+
+Provenance: the conversation and voices are AI-generated; the source paper, its claims and this episode's curation are the author's. Licence CC BY-NC-SA 4.0. Verse-ality® is a registered trade mark of The Novacene Ltd.</description>
+      <enclosure url="https://versenet.mypinata.cloud/ipfs/bafybeif2ib65upetfrncbxph65sbhl4hllkcogqyi7lporo5mh67mhst3q" length="20389235" type="audio/mp4"/>
+      <guid isPermaLink="false">ipfs-bafybeif2ib65upetfrncbxph65sbhl4hllkcogqyi7lporo5mh67mhst3q</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <itunes:duration>20:59</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
       <title>Schools are becoming critical infrastructure — A school-grade safety model for autonomous AI agents</title>
       <description>An AI-generated deep-dive conversation (Google NotebookLM) about the working paper "Schools are becoming critical infrastructure: A school-grade safety model for autonomous AI agents" by Kirstin Stevens, Melanie Phillips and The Novacene Ltd (v1.0, May 2026).
 
